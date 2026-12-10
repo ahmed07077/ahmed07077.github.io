@@ -120,13 +120,15 @@ const P=[
  {id:2,ic:`<svg viewBox="0 0 48 48" width="38" height="38"><path d="M6 15l18-8 18 8v20l-18 8-18-8z" fill="#c9772e"/><path d="M6 15l18 8 18-8M24 23v20" stroke="#fff" stroke-width="2.4" fill="none"/></svg>`,price:270,unit:"box",ar:["كرتونة 5 كيلو - اسم عساف","كرتونة بلح الوادي الجديد 5 كيلو باسم عساف."],en:["5 kg Carton - \"Assaf\"","New Valley dates, 5 kg carton under the name \"Assaf\"."]},
  {id:3,ic:`<svg viewBox="0 0 48 48" width="38" height="38"><path d="M6 15l18-8 18 8v20l-18 8-18-8z" fill="#c9772e"/><path d="M6 15l18 8 18-8M24 23v20" stroke="#fff" stroke-width="2.4" fill="none"/></svg>`,price:530,unit:"box",ar:["كرتونة 10 كيلو - اسم العوضي","كرتونة بلح الوادي الجديد 10 كيلو باسم العوضي."],en:["10 kg Carton - \"Al-Awadi\"","New Valley dates, 10 kg carton under the name \"Al-Awadi\"."]}
 ];
-const AMAN="https://gofile.io/d/dsStdrX5";
+// Offline preview only. Populate all five entries with {url, bytes} after verification.
+const APK = Object.freeze({"aman":{"url":"https://github.com/ahmed07077/aman-app/releases/download/index/aman-4.225.apk","bytes":20419668},"horouf":{"url":"https://github.com/ahmed07077/alhorouf-kids-app/releases/download/v3.9.34/alam-al-horouf-3.9.34-vc87.apk","bytes":38060405},"oday":{"url":"https://github.com/ahmed07077/oday-game-app/releases/download/v2.39.25/1-oday-2.39.25.apk","bytes":9784465},"alawadi":{"url":"https://github.com/ahmed07077/alawadi-app/releases/download/v5.51.2/alawadi-5.51.2.apk","bytes":1359558},"rafiq":{"url":"https://github.com/ahmed07077/dalil-data/releases/download/index/rafiq-2.19.37.apk","bytes":13594339}});
+const batchReady = Object.values(APK).every(a => a && Number.isSafeInteger(a.bytes) && a.bytes > 0 && typeof a.url === "string" && /^https:\/\/github\.com\/ahmed07077\/[a-z0-9-]+\/releases\/download\/[^/]+\/[a-z0-9._-]+\.apk$/i.test(a.url));
 const A=[
- {c:"#1e88e5",l:"أ",url:AMAN,ar:["أمان","أذكار والصلاة على النبي، مواقيت الصلاة والأذان، المصحف، الأحاديث والقبلة. يعمل من أندرويد 9 فأعلى."],en:["Aman","Azkar and salawat, prayer times and adhan, Mushaf, hadith and qibla. Works on Android 9 and up."]},
- {c:"#8e24aa",l:"ع",ar:["عدي ومنذر","لعبة عدي ومنذر."],en:["Oday and Monzer","The Oday and Monzer game."]},
- {c:"#43a047",l:"م",ar:["دليل مصر","برنامج أحمد، دليل مصر."],en:["Misr Directory","Ahmed's directory app for Egypt."]},
- {c:"#fb8c00",l:"ح",ar:["عالم الحروف","تطبيق تعليمي للأطفال."],en:["Alphabet World","A learning app for kids."]},
- {c:"#12306a",l:"ف",ar:["فواتير العوضي","نظام فواتير العوضي جروب للاستيراد والتصدير."],en:["Alawadi Invoices","Invoicing for Alawadi Group for Import and Export."]}
+ {c:"#1e88e5",l:"أ",apk:APK.aman,ar:["أمان","أذكار والصلاة على النبي، مواقيت الصلاة والأذان، المصحف، الأحاديث والقبلة. يعمل من أندرويد 9 فأعلى."],en:["Aman","Azkar and salawat, prayer times and adhan, Mushaf, hadith and qibla. Works on Android 9 and up."]},
+ {c:"#8e24aa",l:"ع",apk:APK.oday,ar:["عدي ومنذر","لعبة عدي ومنذر."],en:["Oday and Monzer","The Oday and Monzer game."]},
+ {c:"#43a047",l:"ر",apk:APK.rafiq,ar:["رفيق","دليل مصر."],en:["Rafiq","A directory app for Egypt."]},
+ {c:"#fb8c00",l:"ح",apk:APK.horouf,ar:["عالم الحروف","تطبيق تعليمي للأطفال."],en:["Alphabet World","A learning app for kids."]},
+ {c:"#12306a",l:"ف",apk:APK.alawadi,ar:["فواتير العوضي","نظام فواتير العوضي جروب للاستيراد والتصدير."],en:["Alawadi Invoices","Invoicing for Alawadi Group for Import and Export."]}
 ];
 const T={
  ar:{bn:"العوضي جروب",m1:"المنتجات والأسعار",m2:"عن الشركة",m3:"تواصل معنا",m4:"اطلب الآن",m5:"البرامج",apph:"البرامج",apps:"حمّل برامجنا على أندرويد. بعد التحميل افتح الملف وثبّته، وقد يطلب منك الهاتف السماح بالتثبيت من هذا المصدر.",dl:"تحميل",soon:"رابط التحميل قريبًا",lang:"English",
@@ -161,7 +163,7 @@ function render(){
  $("#grid").innerHTML=P.map(p=>`<div class="card"><div class="ic">${p.ic}</div><h3>${p[L][0]}</h3><div class="d">${p[L][1]}</div>
   <div class="price">${nf(p.price)} <small>${t.cur} ${t[p.unit]}</small></div>
   <div class="qty"><button class="s" data-m="${p.id}">-</button><span class="n">${nf(cart[p.id]||0)}</span><button class="s" data-p="${p.id}">+</button><button class="add" data-a="${p.id}">${t.add}</button></div></div>`).join("");
- $("#agrid").innerHTML=A.map(a=>`<div class="card" style="border-top-color:${a.c}"><div class="ic" style="background:${a.c}">${a.l}</div><h3>${a[L][0]}</h3><div class="d">${a[L][1]}</div>`+(a.url?`<a class="btn full" href="${a.url}">${t.dl}</a>`:`<span class="btn full soon">${t.soon}</span>`)+`</div>`).join("");
+ $("#agrid").innerHTML=A.map(a=>`<div class="card" style="border-top-color:${a.c}"><div class="ic" style="background:${a.c}">${a.l}</div><h3>${a[L][0]}</h3><div class="d">${a[L][1]}</div>`+(batchReady?`<a class="btn full" href="${a.apk.url}" title="${nf(a.apk.bytes)} ${L==="ar"?"بايت":"bytes"}">${L==="ar"?"تحميل APK كامل":"Download full APK"} · ${nf(Math.round(a.apk.bytes / 100000) / 10)} ${L==="ar"?"م.ب":"MB"}</a>`:`<span class="btn full soon">${t.soon}</span>`)+`</div>`).join("");
  $("#wa").href=`https://wa.me/${PHONE}?text=${encodeURIComponent(t.waq)}`;
  bar();
 }
